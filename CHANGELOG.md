@@ -6,6 +6,12 @@ All notable changes to this project are listed here. Versions follow
 
 ## [Unreleased]
 
+- Added [`beautifuldevops`](https://github.com/Facta-Dev/beautifuldevops) as the fifteenth implementation; the series now reads fifteen implementations in the README and routing rule. The kit count stays thirteen.
+
+- Added [`beautifulmcp`](https://github.com/Facta-Dev/beautifulmcp) as the fourteenth implementation; the series now reads fourteen implementations in the README and routing rule. The kit count stays thirteen.
+
+- Documented the pre-code design contract ([`PLAYBOOK_BLUEPRINT.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_BLUEPRINT.md)) in the routing rule and README; corrected the series count to thirteen.
+
 ### Added
 
 - **Three skills for React Native + Expo.** `reactnative-best-practices`
@@ -32,4 +38,4 @@ All notable changes to this project are listed here. Versions follow
 - **A worked review.** `examples/review-mobile-screen.md` shows the report
   shape and the architecture-first ranking on a small orders screen.
 
-[Unreleased]: https://github.com/Facta-Dev/beautifulreactnative/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautifulreactnative/compare/v0.1.1...HEAD
