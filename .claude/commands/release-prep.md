@@ -1,14 +1,14 @@
 ---
-name: ship
-description: "Delegate to the ship skill — prepare a <app> mobile release: run the gate ladder, check the Expo config and the low-tier pass, and state what remains for the human to build and publish."
+name: release-prep
+description: "Delegate to the release-prep skill — prepare a <app> mobile release: run the gate ladder, check the Expo config and the low-tier pass, and state what remains for the human to build and publish."
 division: core
 ---
 
-# /ship
+# /release-prep
 
 ## Delegate
 
-Delegate to the **ship** skill. Activate when a `<app>` mobile release is
+Delegate to the **release-prep** skill. Activate when a `<app>` mobile release is
 being cut or prepared for the store.
 
 Steps:

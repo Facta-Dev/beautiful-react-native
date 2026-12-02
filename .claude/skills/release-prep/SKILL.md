@@ -1,10 +1,10 @@
 ---
-name: "ship"
+name: "release-prep"
 description: "Prepares a <app> mobile release: runs the full gate ladder (typecheck, lint, test, expo export android), checks the Expo config and the low-tier pass, states what remains for the human to build and publish."
 division: core
 ---
 
-# `<app>` ship skill
+# `<app>` release-prep skill
 
 > Reusable workflow for cutting a release of the `<app>` mobile app. An
 > agent invokes this skill; the skill supplies the checklist, the gate ladder
