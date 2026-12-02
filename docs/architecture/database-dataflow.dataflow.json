@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "dataflow",
   "meta": {
-    "title": "beautifulreactnative — Dataflow: where state goes",
+    "title": "beautiful-react-native — Dataflow: where state goes",
     "quality_profile": "showcase",
     "output": "database-dataflow.dataflow.html"
   },

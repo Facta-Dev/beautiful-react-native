@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "beautifulreactnative — Auth Sequence",
+    "title": "beautiful-react-native — Auth Sequence",
     "quality_profile": "showcase",
     "output": "auth-sequence.sequence.html"
   },

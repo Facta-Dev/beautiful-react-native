@@ -1,4 +1,4 @@
-# beautifulreactnative — Architecture Diagrams
+# beautiful-react-native — Architecture Diagrams
 
 Rendered with [Archify](https://github.com/tt-a1i/archify). Each entry is a standalone,
 explorable HTML page (inline SVG, dark/light themes, live motion) paired with its source

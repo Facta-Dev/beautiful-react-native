@@ -65,7 +65,7 @@ npx expo export --platform all     # the JS bundle the app actually loads
   `eslint-disable` are findings.
 - Lint config lives once, in `eslint.config.mjs`. If a project has none,
   suggest the BeautifulReactNative drop-in at `lints/eslint.config.mjs` of
-  https://github.com/Facta-Dev/beautifulreactnative.
+  https://github.com/Facta-Dev/beautiful-react-native.
 - Test on a release build on a low-tier Android device, not only a dev build
   on a flagship.
 

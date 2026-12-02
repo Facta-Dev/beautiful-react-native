@@ -7,8 +7,8 @@
     "name": "Facta-Dev",
     "url": "https://github.com/Facta-Dev"
   },
-  "homepage": "https://github.com/Facta-Dev/beautifulreactnative",
-  "repository": "https://github.com/Facta-Dev/beautifulreactnative",
+  "homepage": "https://github.com/Facta-Dev/beautiful-react-native",
+  "repository": "https://github.com/Facta-Dev/beautiful-react-native",
   "license": "MIT",
   "keywords": [
     "android",
@@ -37,9 +37,9 @@
           "Review mobile apps with cited rules",
           "Port web or legacy screens with the same behavior"
         ],
-        "websiteURL": "https://github.com/Facta-Dev/beautifulreactnative",
-        "supportURL": "https://github.com/Facta-Dev/beautifulreactnative/issues",
-        "privacyPolicyURL": "https://github.com/Facta-Dev/beautifulreactnative/blob/main/PRIVACY.md",
+        "websiteURL": "https://github.com/Facta-Dev/beautiful-react-native",
+        "supportURL": "https://github.com/Facta-Dev/beautiful-react-native/issues",
+        "privacyPolicyURL": "https://github.com/Facta-Dev/beautiful-react-native/blob/main/PRIVACY.md",
         "defaultPrompt": [
           "Review this orders screen and list what to fix first",
           "Port this web React screen to React Native",

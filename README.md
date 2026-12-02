@@ -86,7 +86,7 @@ bash ai-coding-playbook/scripts/claude-kit/configure-repo.sh . --kit=frontend-mo
 ### Claude Code
 
 ```bash
-/plugin marketplace add Facta-Dev/beautifulreactnative
+/plugin marketplace add Facta-Dev/beautiful-react-native
 /plugin install beautiful-reactnative@beautiful-reactnative
 ```
 
@@ -272,19 +272,19 @@ rule without a source and a failing example is a preference, not a rule. See
 Beautiful React Native is part of the Beautiful series for the facta
 playbooks:
 [beautiful-j2ee](https://github.com/Facta-Dev/beautiful-j2ee),
-[beautifulandroid](https://github.com/Facta-Dev/beautifulandroid),
-[beautifulcli](https://github.com/Facta-Dev/beautifulcli),
-[beautifuldevops](https://github.com/Facta-Dev/beautifuldevops),
-[beautifulelectron](https://github.com/Facta-Dev/beautifulelectron),
-[beautifulextension](https://github.com/Facta-Dev/beautifulextension),
-[beautifulgo](https://github.com/Facta-Dev/beautifulgo),
-[beautifulios](https://github.com/Facta-Dev/beautifulios),
-[beautifulmcp](https://github.com/Facta-Dev/beautifulmcp),
-[beautifulnodejs](https://github.com/Facta-Dev/beautifulnodejs),
-[beautifulpython](https://github.com/Facta-Dev/beautifulpython),
-[beautifulqt](https://github.com/Facta-Dev/beautifulqt),
-[beautifulreact](https://github.com/Facta-Dev/beautifulreact),
-[beautifulrust](https://github.com/Facta-Dev/beautifulrust).
+[beautiful-android](https://github.com/Facta-Dev/beautiful-android),
+[beautiful-cli](https://github.com/Facta-Dev/beautiful-cli),
+[beautiful-devops](https://github.com/Facta-Dev/beautiful-devops),
+[beautiful-electron](https://github.com/Facta-Dev/beautiful-electron),
+[beautiful-extension](https://github.com/Facta-Dev/beautiful-extension),
+[beautiful-go](https://github.com/Facta-Dev/beautiful-go),
+[beautiful-ios](https://github.com/Facta-Dev/beautiful-ios),
+[beautiful-mcp](https://github.com/Facta-Dev/beautiful-mcp),
+[beautiful-nodejs](https://github.com/Facta-Dev/beautiful-nodejs),
+[beautiful-python](https://github.com/Facta-Dev/beautiful-python),
+[beautiful-qt](https://github.com/Facta-Dev/beautiful-qt),
+[beautiful-react](https://github.com/Facta-Dev/beautiful-react),
+[beautiful-rust](https://github.com/Facta-Dev/beautiful-rust).
 
 ## License
 
