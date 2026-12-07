@@ -176,23 +176,27 @@ The unbreakable rules:
 
 ## Architecture diagrams
 
+<p align="center">
+  <img src="docs/architecture/c4-containers.svg" alt="C4 container diagram of Beautiful React Native: the Expo app binary with its View, ViewModel and SDK layers, the system browser that runs the OIDC + PKCE sign-in, the backend API as the server-authoritative system, the push service, and the OS keystore and typed local store behind the credential boundary">
+</p>
+
 This repo ships eight [Archify](https://github.com/tt-a1i/archify) diagrams under
 [`docs/architecture/`](docs/architecture/README.md), each explorable as a standalone
-HTML page.
+HTML page and delivered as a static SVG beside it.
 
-| Diagram | What it shows |
-|---|---|
-| [Containers](docs/architecture/c4-containers.html) | The Expo binary, the system browser, the API, the push service and the platform stores |
-| [Layers & feature packs](docs/architecture/services-slices.architecture.html) | View → ViewModel → SDK → API, the ports, and the lint rule that pins each wall |
-| [Auth algorithm](docs/architecture/auth-algorithm.workflow.html) | OIDC + PKCE in the system browser, tokens in the OS keystore, server-side authorization |
-| [Outbox algorithm](docs/architecture/outbox-algorithm.workflow.html) | The offline outbox: enqueue, idempotency key, settle or roll back, drain |
-| [Auth sequence](docs/architecture/auth-sequence.sequence.html) | The sign-in chain from the user to the keystore and back |
-| [Outbox sequence](docs/architecture/outbox-sequence.sequence.html) | One mutation end to end, and the conflict branch |
-| [Dataflow](docs/architecture/database-dataflow.dataflow.html) | Where state goes: keystore, MMKV, the typed store, the query cache, the API |
-| [Runtime lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | Cold start, hydration, the session gate, steady state and its branches |
+| Diagram | SVG | What it shows |
+|---|---|---|
+| [Containers](docs/architecture/c4-containers.html) | [svg](docs/architecture/c4-containers.svg) | The Expo binary, the system browser, the API, the push service and the platform stores |
+| [Layers & feature packs](docs/architecture/services-slices.architecture.html) | [svg](docs/architecture/services-slices.architecture.svg) | View → ViewModel → SDK → API, the ports, and the lint rule that pins each wall |
+| [Auth algorithm](docs/architecture/auth-algorithm.workflow.html) | [svg](docs/architecture/auth-algorithm.workflow.svg) | OIDC + PKCE in the system browser, tokens in the OS keystore, server-side authorization |
+| [Outbox algorithm](docs/architecture/outbox-algorithm.workflow.html) | [svg](docs/architecture/outbox-algorithm.workflow.svg) | The offline outbox: enqueue, idempotency key, settle or roll back, drain |
+| [Auth sequence](docs/architecture/auth-sequence.sequence.html) | [svg](docs/architecture/auth-sequence.sequence.svg) | The sign-in chain from the user to the keystore and back |
+| [Outbox sequence](docs/architecture/outbox-sequence.sequence.html) | [svg](docs/architecture/outbox-sequence.sequence.svg) | One mutation end to end, and the conflict branch |
+| [Dataflow](docs/architecture/database-dataflow.dataflow.html) | [svg](docs/architecture/database-dataflow.dataflow.svg) | Where state goes: keystore, MMKV, the typed store, the query cache, the API |
+| [Runtime lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | [svg](docs/architecture/runtime-lifecycle.lifecycle.svg) | Cold start, hydration, the session gate, steady state and its branches |
 
-The `auth-*` and `outbox-*` roles are adapted to the real React Native mechanisms — the
-OS keystore and the offline outbox — and the index says so.
+The `auth-*` and `outbox-*` roles are adapted to the real React Native mechanisms - the
+OS keystore and the offline outbox - and the index says so.
 
 ## The lints config
 
