@@ -244,8 +244,6 @@ class YamlParser:
                 chunks.append("")
                 self.i += 1
                 continue
-            if self._is_empty(line) and line.lstrip().startswith("#") and content_indent is None:
-                break
             ind = self._indent(line)
             if ind <= key_indent:
                 break
@@ -391,13 +389,10 @@ def parse_yaml(text: str) -> Tuple[Any, Dict[Tuple[str, ...], int]]:
 def split_frontmatter(text: str) -> Tuple[Optional[str], str, int]:
     if not text.startswith("---"):
         return None, text, 1
-    rest = text[3:]
-    if rest.startswith("\r\n"):
-        rest = rest[2:]
-    elif rest.startswith("\n"):
-        rest = rest[1:]
-    else:
+    match = re.match(r"^---[ \t]*(?:\r\n|\n|\r)", text)
+    if not match:
         return None, text, 1
+    rest = text[match.end():]
     match = re.search(r"(?m)^---[ \t]*\r?$", rest)
     if not match:
         return None, text, 1
@@ -1023,12 +1018,15 @@ class Checker:
             pdata, plocs, body, _ = self._load_frontmatter(prompt, prompt_text)
             if isinstance(pdata, dict):
                 for key in ("tags", "max_turns", "timeout_seconds"):
-                    if key not in pdata or pdata[key] in (None, ""):
-                        self.add(
-                            prompt,
-                            self._loc(plocs, key, default=1),
-                            "missing %s" % key,
-                        )
+                    value = pdata.get(key)
+                    line = self._loc(plocs, key, default=1)
+                    if value in (None, ""):
+                        self.add(prompt, line, "missing %s" % key)
+                    elif key == "tags":
+                        if not isinstance(value, list):
+                            self.add(prompt, line, "tags must be a list")
+                    elif isinstance(value, bool) or not isinstance(value, int):
+                        self.add(prompt, line, "%s must be an integer" % key)
         if not graders_dir.is_dir():
             self.add(graders_dir, 1, "missing graders directory")
         else:

@@ -38,8 +38,9 @@ has_i() { printf '%s' "$cmd" | grep -Eiq -- "$1"; }
 
 # rm with combined -rf/-fr style flags (any single token containing r and f)
 RM_RF='rm[[:space:]]+-[A-Za-z]*([rR][A-Za-z]*f|f[A-Za-z]*[rR])[A-Za-z]*[[:space:]]+'
-# end-of-token: whitespace, JSON-escaped newline, a quote, ':', or end
-T='([[:space:]]|\\n|"|:|$)'
+# end-of-token: whitespace, JSON-escaped newline, a quote, ':', a shell
+# metacharacter that ends an argument, or end of command
+T='([[:space:]]|\\n|"|:|$|;|&|\||<|>|\()'
 # optional JSON-escaped quote hugging a quoted target
 Q='(\\")?'
 
@@ -54,7 +55,7 @@ if has "${RM_RF}${Q}"'(/(etc|usr|var|bin|lib|opt|boot|dev|home|root|Users)(/[^[:
 fi
 
 # git push --force / -f to main or master (--force-with-lease is only a warn).
-if has 'git[[:space:]]+push[[:space:]]' && has "(main|master)${T}" \
+if has 'git[[:space:]]+push[[:space:]]' && has "(^|[[:space:]:/])(main|master)${T}" \
    && has "(\\-\\-force${T}|[[:space:]]-f${T})" \
    && ! has '\-\-force-with-lease'; then
   echo "guard-bash: BLOCKED — force-push to main/master violates the append-only history rule." >&2

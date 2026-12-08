@@ -142,6 +142,8 @@ def find_blocks(root: Path, path: Path) -> List[Block]:
     lang = ""
     start = 0
     body: List[str] = []
+    ts_index = 0
+    bash_index = 0
     for number, text in enumerate(lines, 1):
         match = FENCE_RE.match(text)
         if fence is None:
@@ -152,12 +154,24 @@ def find_blocks(root: Path, path: Path) -> List[Block]:
                 body = []
             continue
         if match and match.group(2).startswith(fence[0]) and len(match.group(2)) >= len(fence) and not match.group(3):
-            if lang in TS_FENCE_LANGS or lang == "bash":
+            if lang in TS_FENCE_LANGS:
+                ts_index += 1
                 blocks.append(
                     Block(
                         path=rel(root, path),
                         line=start,
-                        index=len(blocks) + 1,
+                        index=ts_index,
+                        code=textwrap.dedent("\n".join(body)),
+                        lang=lang,
+                    )
+                )
+            elif lang == "bash":
+                bash_index += 1
+                blocks.append(
+                    Block(
+                        path=rel(root, path),
+                        line=start,
+                        index=bash_index,
                         code=textwrap.dedent("\n".join(body)),
                         lang=lang,
                     )
@@ -206,7 +220,8 @@ def apply_harness(
         return problems
     by_path: Dict[str, List[Block]] = {}
     for block in blocks:
-        by_path.setdefault(block.path, []).append(block)
+        if block.lang in TS_FENCE_LANGS:
+            by_path.setdefault(block.path, []).append(block)
     harness_path = HARNESS.as_posix()
     for path, entry in files.items():
         if path not in by_path:
@@ -345,10 +360,13 @@ def find_tsc() -> Optional[List[str]]:
     if shutil.which("tsc"):
         return ["tsc"]
     if shutil.which("npx"):
-        probe = subprocess.run(
-            ["npx", "--yes", "-p", "typescript@^5", "tsc", "--version"],
-            capture_output=True, text=True, timeout=300,
-        )
+        try:
+            probe = subprocess.run(
+                ["npx", "--yes", "-p", "typescript@^5", "tsc", "--version"],
+                capture_output=True, text=True, timeout=300,
+            )
+        except subprocess.TimeoutExpired:
+            return None
         if probe.returncode == 0:
             return ["npx", "--yes", "-p", "typescript@^5", "tsc"]
     return None
@@ -391,7 +409,7 @@ def check_brackets(code: str) -> Optional[str]:
                 escaped = True
             elif ch == quote:
                 quote = None
-            previous, escaped = ch, False
+            previous = ch
             continue
         if previous == "/" and ch == "/":
             line_comment = True

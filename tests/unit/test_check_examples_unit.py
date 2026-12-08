@@ -63,7 +63,7 @@ class RepoTest(unittest.TestCase):
 class FindBlocksTest(RepoTest):
     def test_finds_ts_and_bash_blocks(self):
         blocks = self.blocks()
-        self.assertEqual([b.index for b in blocks], [1, 2, 3])
+        self.assertEqual([b.index for b in blocks], [1, 1, 2])
         self.assertEqual([b.lang for b in blocks], ["ts", "bash", "ts"])
         self.assertEqual(blocks[0].line, 4)
         self.assertIn("export function double", blocks[0].code)
@@ -124,7 +124,7 @@ class HarnessTest(RepoTest):
     def test_template_and_prelude_are_attached(self):
         blocks, problems = self.apply({"files": {"README.md": {
             "prelude": "type Mode = 'fast' | 'slow';",
-            "blocks": {"3": {"first_line": "const y = 2 * 2;",
+            "blocks": {"2": {"first_line": "const y = 2 * 2;",
                              "template": ["function wrap(): number {", "{code}", "return y;", "}"]}},
         }}})
         self.assertEqual(problems, [])
@@ -133,7 +133,7 @@ class HarnessTest(RepoTest):
 
     def test_first_line_mismatch_reports_drift_at_the_block(self):
         blocks, problems = self.apply({"files": {"README.md": {
-            "blocks": {"3": {"first_line": "const z = 3;", "template": "{code}"}},
+            "blocks": {"2": {"first_line": "const z = 3;", "template": "{code}"}},
         }}})
         self.assertEqual(len(problems), 1)
         self.assertEqual((problems[0].path, problems[0].line), ("README.md", 16))
@@ -142,14 +142,14 @@ class HarnessTest(RepoTest):
 
     def test_skip_needs_a_reason(self):
         blocks, problems = self.apply({"files": {"README.md": {
-            "blocks": {"3": {"first_line": "const y = 2 * 2;", "skip": ""}},
+            "blocks": {"2": {"first_line": "const y = 2 * 2;", "skip": ""}},
         }}})
         self.assertEqual(len(problems), 1)
         self.assertIn("skip needs a reason", problems[0].message)
 
     def test_skip_with_reason_is_not_an_error(self):
         blocks, problems = self.apply({"files": {"README.md": {
-            "blocks": {"3": {"first_line": "const y = 2 * 2;", "skip": "a fragment"}},
+            "blocks": {"2": {"first_line": "const y = 2 * 2;", "skip": "a fragment"}},
         }}})
         self.assertEqual(problems, [])
         self.assertEqual(blocks[2].skip, "a fragment")
@@ -241,7 +241,7 @@ class EndToEndTest(RepoTest):
 
     def test_a_fragment_compiles_with_its_template(self):
         self.harness({"files": {"README.md": {"blocks": {
-            "3": {"first_line": "const y = 2 * 2;", "template": ["function wrap(): number {", "{code}", "return y;", "}"]},
+            "2": {"first_line": "const y = 2 * 2;", "template": ["function wrap(): number {", "{code}", "return y;", "}"]},
         }}}})
         problems, compiled, skipped = ce.check_repo(self.root)
         self.assertEqual(problems, [])
