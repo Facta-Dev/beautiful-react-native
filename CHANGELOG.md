@@ -8,6 +8,14 @@ All notable changes to this project are listed here. Versions follow
 
 ### Changed
 
+- Added the `design-critique-reviewer` agent to `.claude/agents/client/` —
+  critiques the design of a screen, component, or flow against this pack's
+  contracts (screen states, accessibility, tokens and theming, platform
+  conventions, microcopy and micro-interactions) with a
+  Present/Missing/Fabricated verdict per design contract and severity +
+  file:line + smallest-fix findings. A Facta-Dev customization of the ei2
+  `specialist-design` methodology (https://facta.dev/products/ei2), MIT;
+  provenance in `.claude/agents/client/CREDITS.md`.
 - The series registry sweep: the README now reads the twenty-one
   implementations of the single playbook set, with
   [`beautiful-devops-cli`](https://github.com/Facta-Dev/beautiful-devops-cli),

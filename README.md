@@ -30,8 +30,11 @@ Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) —
 Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the
 convention). Latest, in one line: the Siblings registry was updated to the
 twenty-one implementations of the playbook set (the three delivery
-companions, `beautiful-devops-cli` / `-mobile` / `-extension`, added) and the
-dated-changelog convention was established; details in the changelog.
+companions, `beautiful-devops-cli` / `-mobile` / `-extension`, added), the
+dated-changelog convention was established, and the `design-critique-reviewer`
+agent joined the client agent layer — a Facta-Dev customization of the ei2
+`specialist-design` methodology (https://facta.dev/products/ei2); details in
+the changelog.
 
 ## The playbooks
 
@@ -80,6 +83,9 @@ This repo carries the `frontend-mobile` kit plane from
 [`ai-coding-playbook`](https://github.com/Facta-Dev/ai-coding-playbook):
 `.claude/agents`, `.claude/skills`, `.claude/commands`, and the
 `model-routing:ollama` block in `CLAUDE.md`.
+
+Some agents in this pack are Facta-Dev customizations of ei2 methodology agents
+(https://facta.dev/products/ei2), used under their MIT license.
 
 Verify or repair the wiring from the playbook checkout:
 
