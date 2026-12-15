@@ -1,6 +1,6 @@
 {
   "name": "beautiful-reactnative",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Write, review, port, and enforce idiomatic React Native + Expo apps on TypeScript: three skills distilled from the React Native and Expo documentation, the facta mobile handbook, and the mobile performance guidance, plus a drop-in eslint config.",
   "license": "MIT",
   "author": {
